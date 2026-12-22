@@ -18,7 +18,16 @@ Use [right-answers](https://github.com/shields/right-answers) as the canonical
 source for shared conventions, especially `swift.md` and `ci.md`.
 
 Use `make build`, `make test`, `make lint`, `make fmt`, `make coverage`, and
-`make run`. Install development dependencies with `make setup`.
+`make run`. Install development dependencies with `make setup`. `make lint` and
+`make fmt` depend on `bun-install`, a phony target that runs `bun install` on
+every make and changes nothing when the install is current. Both run the Bun
+that `package.json` pins for this platform in its `@oven/bun-*` entry. The
+install runs a Bun from outside `node_modules` unless the installed build is
+current, and make then checks the installed version. Before it installs, make
+checks that `packageManager` equals this machine's pin and that the pin exists.
+A damaged build fails with a message to remove
+`node_modules/@oven/BUILD/package.json` and run make again, then
+`bun pm cache rm` if that fails.
 
 - Everything except `Sources/SiriAXCLI/Live` is unit tested through the
   `SiriSurface`, `SystemProbe`, and `Timekeeper` protocols with fakes in

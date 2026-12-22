@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "type": "module",
+  "copyright": "Copyright © 2026 Michael Shields",
+  "license": "Apache-2.0",
+  "optionalDependencies": {
+    "@oven/bun-darwin-aarch64": "1.5.0",
+    "@oven/bun-linux-aarch64": "1.5.0",
+    "@oven/bun-linux-x64": "1.5.0"
+  }
+}
