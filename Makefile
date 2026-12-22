@@ -19,7 +19,6 @@ SHELL := /bin/bash
 .PHONY: setup ci-setup build test coverage lint fmt run
 
 setup:
-	bun install --frozen-lockfile
 	lefthook install
 
 ci-setup:
@@ -38,14 +37,14 @@ coverage: test
 lint: actions-lock-verify-local
 	./tools/check-notices.sh
 	swift format lint --strict --recursive Package.swift Sources Tests
-	bun run --bun --no-install prettier --check .
+	bun fmt --no-script --check
 	shellcheck --external-sources tools/*.sh
 	shfmt -d tools/*.sh
 	zizmor --persona pedantic .github/workflows
 
 fmt:
 	swift format format --in-place --recursive Package.swift Sources Tests
-	bun run --bun --no-install prettier --write .
+	bun fmt --no-script
 	shfmt -w tools/*.sh
 
 run: build
