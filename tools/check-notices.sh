@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 while IFS= read -r -d '' notice_file; do
     case $notice_file in
-    LICENSE | Package.resolved | .github/workflows/actions.lock) continue ;;
+    LICENSE | Package.resolved | bun.lock | .github/workflows/actions.lock) continue ;;
     esac
     if ! rg -q 'Copyright © 2026 Michael Shields' "$notice_file"; then
         echo "Missing copyright: $notice_file" >&2

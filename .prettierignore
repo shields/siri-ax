@@ -17,3 +17,4 @@
 node_modules
 LICENSE
 Package.resolved
+bun.lock
