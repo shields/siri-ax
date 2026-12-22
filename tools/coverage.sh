@@ -29,7 +29,7 @@ xcrun llvm-cov report "$core" -object "$cli" --instr-profile "$profile" "${files
 percent=$(xcrun llvm-cov export "$core" -object "$cli" --instr-profile "$profile" \
     --summary-only "${files[@]}" | jq '.data[0].totals.lines.percent')
 echo "line coverage: $percent%"
-if ! jq -n --argjson p "$percent" '$p >= 97' | grep -q true; then
+if ! jq -en --argjson p "$percent" '$p >= 97' >/dev/null; then
     echo "line coverage is below 97%" >&2
     exit 1
 fi
